@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Jobs - ATS System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Available Jobs</h1>
+    <p>Browse and apply for job positions</p>
+</div>
+
+{% if jobs %}
+    <div class="grid">
+        {% for job in jobs %}
+            <div class="job-card">
+                <h3>{{ job.title }}</h3>
+                <p><strong>Skills Required:</strong> {{ job.skills_required }}</p>
+                <p><strong>Posted:</strong> Recently</p>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <a href="/apply/?job_id={{ job.id }}" class="btn">Apply Now</a>
+                    <a href="/candidates/{{ job.id }}/" class="btn btn-success">View Candidates</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card alert alert-info">
+        <p>No jobs available at the moment. <a href="/job/create/">Create one now!</a></p>
+    </div>
+{% endif %}
+{% endblock %}

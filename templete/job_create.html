@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Create Job - ATS System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Create New Job Position</h1>
+</div>
+
+<div class="card">
+    <form method="post" action="/job/create/">
+        {% csrf_token %}
+        <label for="title">Job Title</label>
+        <input type="text" id="title" name="title" placeholder="e.g., Python Developer" required>
+
+        <label for="skills">Required Skills (comma-separated)</label>
+        <textarea id="skills" name="skills_required" placeholder="e.g., Python, Django, REST Framework, PostgreSQL" required></textarea>
+
+        <button type="submit" class="btn btn-success">Create Job</button>
+    </form>
+</div>
+{% endblock %}

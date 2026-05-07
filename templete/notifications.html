@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Notifications - ATS System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Notifications</h1>
+    <p>Stay updated with application activities</p>
+</div>
+
+{% if notifications %}
+    <div>
+        {% for notif in notifications %}
+            <div class="notification {% if notif.is_read %}read{% endif %}">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p><strong>{{ notif.message }}</strong></p>
+                        <p style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">
+                            {{ notif.created_at|date:"M d, Y H:i" }}
+                        </p>
+                    </div>
+                    {% if not notif.is_read %}
+                        <form method="post" action="/notifications/read/{{ notif.id }}/" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn" style="padding: 5px 10px; font-size: 12px;">Mark as Read</button>
+                        </form>
+                    {% else %}
+                        <span style="color: #7f8c8d; font-size: 12px;">✓ Read</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card alert alert-info">
+        <p>No notifications yet.</p>
+    </div>
+{% endif %}
+
+<div class="card">
+    <a href="/" class="btn">Back to Home</a>
+</div>
+{% endblock %}

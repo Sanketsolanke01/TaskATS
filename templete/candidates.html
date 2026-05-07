@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Candidates - ATS System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Candidates for: {{ job.title }}</h1>
+    <p><strong>Required Skills:</strong> {{ job.skills_required }}</p>
+</div>
+
+{% if candidates %}
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Email</th>
+                    <th>Skills</th>
+                    <th>Match Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in candidates %}
+                    <tr>
+                        <td>{{ app.candidate.name }}</td>
+                        <td>{{ app.candidate.email }}</td>
+                        <td>{{ app.candidate.skills }}</td>
+                        <td>
+                            <span class="score {% if app.score >= 75 %}score-high{% else %}score-low{% endif %}">
+                                {{ app.score }}%
+                            </span>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card alert alert-info">
+        <p>No candidates have applied for this position yet.</p>
+    </div>
+{% endif %}
+
+<div class="card">
+    <a href="/jobs/" class="btn">Back to Jobs</a>
+</div>
+{% endblock %}
